@@ -202,8 +202,41 @@
 	explorer,spmi-drive-strength = <2>;
 };
 
+&tlmm {
+	cd_pin_pulldown: cd_pin_pulldown {
+		mux {
+			pins = "gpio99";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio99";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+};
+
 &sdhc_2 {
+	status = "ok";
+
 	vdd-supply = <&L9B>;
 	qcom,vdd-voltage-level = <2950000 2960000>;
 	qcom,vdd-current-level = <0 800000>;
+
+	vdd-io-supply = <&L8B>;
+	qcom,vdd-io-voltage-level = <1800000 1800000>;
+	qcom,vdd-io-current-level = <0 5600>;
+
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&sdc2_on &cd_pin_pulldown>;
+	pinctrl-1 = <&sdc2_off>;
+
+	cd-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
+	cd-debounce-delay-ms = <1>;
+
+	filter-enable;
+	no-sd;
+	no-mmc;
 };

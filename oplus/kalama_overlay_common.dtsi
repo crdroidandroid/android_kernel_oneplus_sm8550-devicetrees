@@ -23,25 +23,6 @@
 //#endif /* CONFIG_OPLUS_FEATURE_QCOM_PMICWD */
 };
 
-&sdhc_2 {
-	status = "ok";
-
-	vdd-io-supply = <&L8B>;
-	qcom,vdd-io-voltage-level = <1800000 1800000>;
-	qcom,vdd-io-current-level = <0 5600>;
-
-	pinctrl-names = "default", "sleep";
-	pinctrl-0 = <&sdc2_on &cd_pin_pulldown>;
-	pinctrl-1 = <&sdc2_off>;
-
-	cd-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
-	cd-debounce-delay-ms = <1>;
-
-	filter-enable;
-	no-sd;
-	no-mmc;
-};
-
 &pcie1 {
 	status = "disabled";
 };
@@ -95,22 +76,6 @@
                 reg = <0 0xA7605000 0 0x00008000>;
                 label = "bootloader_log_mem";
         };
-};
-
-&tlmm {
-	cd_pin_pulldown: cd_pin_pulldown {
-		mux {
-			pins = "gpio99";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio99";
-			drive-strength = <2>;
-			bias-pull-down;
-			input-enable;
-		};
-	};
 };
 
 /* #ifdef OPLUS_FEATURE_DUMP_DEVICE_INFO */
